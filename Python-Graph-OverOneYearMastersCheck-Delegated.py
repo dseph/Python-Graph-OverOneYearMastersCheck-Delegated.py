@@ -215,7 +215,10 @@ def main():
         print(f"Found {len(matches)} recurring series spanning more than one year:")
         for event in matches:
             recurrence_range = event["recurrence"]["range"]
-            end = recurrence_range.get("endDate", recurrence_range["type"])
+            if recurrence_range["type"] == "numbered":
+                end = f"{recurrence_range['numberOfOccurrences']} occurrences"
+            else:
+                end = recurrence_range.get("endDate", recurrence_range["type"])
             print(
                 f"- {event.get('subject') or '(no subject)'} "
                 f"({recurrence_range['startDate']} to {end})"
